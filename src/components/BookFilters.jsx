@@ -34,15 +34,6 @@ export default function BookFilters({ onFilter, showMyBooks }) {
         <option value="used">Б/У</option>
       </select>
 
-      <label>
-        <input
-          type="checkbox"
-          checked={exchange}
-          onChange={(e) => setExchange(e.target.checked)}
-        />
-        Только обмен
-      </label>
-
       {showMyBooks && (
         <label>
           <input

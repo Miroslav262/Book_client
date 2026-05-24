@@ -1,5 +1,5 @@
 .book-page {
-  display: flex;
+  display: block;
   justify-content: center;
   padding: 40px 0;
 }
@@ -136,4 +136,82 @@
 .modal-actions .btn {
   width: 220px;
   text-align: center;
+}
+
+.book-extra-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.book-extra {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.book-column {
+  min-width: 0;
+}
+
+.book-column h2 {
+  margin-bottom: 15px;
+}
+
+.quote-form,
+.review-form {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quote-form textarea,
+.review-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+
+.quotes-list,
+.reviews-list {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  list-style: none;
+  max-width: 100%;
+}
+
+.quotes-list li,
+.reviews-list li {
+  background: #f7f7f7;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  min-width: 0;
+}
+.li_field {
+  max-width: 100%;
+  display: block;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+
+
+@media (max-width: 900px) {
+  .book-extra {
+    grid-template-columns: 1fr;
+  }
 }

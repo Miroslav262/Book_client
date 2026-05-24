@@ -18,7 +18,7 @@ export default function Home() {
     });
   }, []);
 
-  function handleFilter({ query, genre, condition, exchange, onlyMine }) {
+  function handleFilter({ query, genre, condition,onlyMine }) {
     let result = [...books];
 
     if (query.trim() !== "") {
@@ -34,13 +34,11 @@ export default function Home() {
     }
 
     if (condition !== "") {
-      result = result.filter(book => book.condition === condition);
+      result = result.filter(book =>
+        String(book.condition).toLowerCase() === condition.toLowerCase()
+      );
     }
-
-    if (exchange) {
-      result = result.filter(book => book.exchangeAvailable === true);
-    }
-
+    
     if (onlyMine && userId) {
       result = result.filter(book => String(book.ownerId) === String(userId));
     }

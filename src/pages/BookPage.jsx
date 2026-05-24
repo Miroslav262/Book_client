@@ -10,13 +10,18 @@ export default function BookPage() {
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const [quotes, setQuotes] = useState([]);
+  const [reviews, setReviews] = useState([]);
+
+  const [newQuote, setNewQuote] = useState("");
+  const [newReview, setNewReview] = useState("");
+
   const [showExchangeModal, setShowExchangeModal] = useState(false);
   const [myBooks, setMyBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState(null);
 
   const userId = localStorage.getItem("userId");
 
-  // Загружаем книгу
   useEffect(() => {
     fetch(`http://localhost:3000/books/${id}`)
       .then(res => res.json())
@@ -25,6 +30,20 @@ export default function BookPage() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
+  }, [id]);
+
+  useEffect(() => {
+    fetch(`http://localhost:3000/books/${id}/quotes`)
+      .then(res => res.json())
+      .then(setQuotes)
+      .catch(() => setQuotes([]));
+  }, [id]);
+
+  useEffect(() => {
+    fetch(`http://localhost:3000/books/${id}/reviews`)
+      .then(res => res.json())
+      .then(setReviews)
+      .catch(() => setReviews([]));
   }, [id]);
 
   if (loading) return <h2 className="book-loading">Загрузка...</h2>;
@@ -40,22 +59,19 @@ export default function BookPage() {
 
   const isOwner = userId && String(book.ownerId) === String(userId);
 
-  // Открываем модалку и загружаем книги пользователя
   const openExchangeModal = async () => {
     try {
       const res = await fetch(`http://localhost:3000/users/${userId}/books`);
       const data = await res.json();
 
-      // Защита от ошибок
       setMyBooks(Array.isArray(data) ? data : []);
       setShowExchangeModal(true);
-    } catch (e) {
+    } catch {
       setMyBooks([]);
       setShowExchangeModal(true);
     }
   };
 
-  // Отправка запроса на обмен
   const sendExchangeRequest = async () => {
     const res = await fetch("http://localhost:3000/exchange/request", {
       method: "POST",
@@ -77,6 +93,42 @@ export default function BookPage() {
     } else {
       alert("Ошибка при отправке запроса");
     }
+  };
+
+  const submitQuote = async () => {
+    if (!newQuote.trim()) return;
+
+    await fetch(`http://localhost:3000/books/${id}/quotes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-User-Id": userId
+      },
+      body: JSON.stringify({ text: newQuote })
+    });
+
+    setNewQuote("");
+    fetch(`http://localhost:3000/books/${id}/quotes`)
+      .then(res => res.json())
+      .then(setQuotes);
+  };
+
+  const submitReview = async () => {
+    if (!newReview.trim()) return;
+
+    await fetch(`http://localhost:3000/books/${id}/reviews`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-User-Id": userId
+      },
+      body: JSON.stringify({ text: newReview })
+    });
+
+    setNewReview("");
+    fetch(`http://localhost:3000/books/${id}/reviews`)
+      .then(res => res.json())
+      .then(setReviews);
   };
 
   return (
@@ -103,7 +155,6 @@ export default function BookPage() {
             <img src={byn} alt="BYN" style={{ width: "12px", height: "12px", marginLeft: "4px" }} />
           </p>
 
-
           <p className="book-description">{book.description}</p>
 
           <div className="book-actions">
@@ -113,11 +164,9 @@ export default function BookPage() {
                   Купить
                 </button>
 
-                {
-                  <button className="btn exchange-btn" onClick={openExchangeModal}>
-                    Обменять
-                  </button>
-                }
+                <button className="btn exchange-btn" onClick={openExchangeModal}>
+                  Обменять
+                </button>
               </>
             )}
 
@@ -127,9 +176,71 @@ export default function BookPage() {
 
             <Link to="/" className="btn back-btn">Назад</Link>
           </div>
-
         </div>
       </div>
+    <div className="book-extra-wrapper">
+      <div className="book-extra">
+
+        <div className="book-column">
+          <h2>Цитаты</h2>
+
+          {userId && (
+            <div className="quote-form">
+              <textarea
+                placeholder="Добавить цитату"
+                value={newQuote}
+                onChange={(e) => setNewQuote(e.target.value)}
+              />
+              <button className="btn" onClick={submitQuote}>Добавить цитату</button>
+            </div>
+          )}
+
+          {quotes.length > 0 ? (
+            <ul className="quotes-list">
+              {quotes.map(q => (
+                <li className="li_field" key={q.id}>
+                  "{q.text}"
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Пока нет цитат</p>
+          )}
+        </div>
+
+
+        <div className="book-column">
+          <h2>Рецензии</h2>
+
+          {userId && (
+            <div className="review-form">
+              <textarea
+                placeholder="Написать рецензию"
+                value={newReview}
+                onChange={(e) => setNewReview(e.target.value)}
+              />
+              <button className="btn" onClick={submitReview}>Добавить рецензию</button>
+            </div>
+          )}
+
+          {reviews.length > 0 ? (
+            <ul className="reviews-list">
+              {reviews.map(r => (
+                <li className="li_field" key={r.id}>
+                  {r.text}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Пока нет рецензий</p>
+          )}
+        </div>
+
+
+      </div>
+    </div>
+
+
       {showExchangeModal && (
         <div className="modal-overlay">
           <div className="modal-window">
@@ -161,7 +272,7 @@ export default function BookPage() {
               >
                 Подтвердить обмен
               </button>
-            <br />
+              <br />
               <button className="btn back-btn" onClick={() => setShowExchangeModal(false)}>
                 Отмена
               </button>
