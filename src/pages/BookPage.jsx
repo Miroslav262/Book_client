@@ -1,0 +1,176 @@
+import { useEffect, useState } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import "../css/BookPage.css";
+import byn from "../resources/images/byn.png";
+
+export default function BookPage() {
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  const [book, setBook] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const [showExchangeModal, setShowExchangeModal] = useState(false);
+  const [myBooks, setMyBooks] = useState([]);
+  const [selectedBook, setSelectedBook] = useState(null);
+
+  const userId = localStorage.getItem("userId");
+
+  // Загружаем книгу
+  useEffect(() => {
+    fetch(`http://localhost:3000/books/${id}`)
+      .then(res => res.json())
+      .then(data => {
+        setBook(data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [id]);
+
+  if (loading) return <h2 className="book-loading">Загрузка...</h2>;
+
+  if (!book) {
+    return (
+      <div className="book-page">
+        <h2>Книга не найдена</h2>
+        <Link to="/" className="btn">На главную</Link>
+      </div>
+    );
+  }
+
+  const isOwner = userId && String(book.ownerId) === String(userId);
+
+  // Открываем модалку и загружаем книги пользователя
+  const openExchangeModal = async () => {
+    try {
+      const res = await fetch(`http://localhost:3000/users/${userId}/books`);
+      const data = await res.json();
+
+      // Защита от ошибок
+      setMyBooks(Array.isArray(data) ? data : []);
+      setShowExchangeModal(true);
+    } catch (e) {
+      setMyBooks([]);
+      setShowExchangeModal(true);
+    }
+  };
+
+  // Отправка запроса на обмен
+  const sendExchangeRequest = async () => {
+    const res = await fetch("http://localhost:3000/exchange/request", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-User-Id": userId
+      },
+      body: JSON.stringify({
+        fromUserId: userId,
+        toUserId: book.ownerId,
+        offeredBookId: selectedBook,
+        requestedBookId: book.id
+      })
+    });
+
+    if (res.ok) {
+      alert("Запрос на обмен отправлен!");
+      setShowExchangeModal(false);
+    } else {
+      alert("Ошибка при отправке запроса");
+    }
+  };
+
+  return (
+    <div className="book-page">
+      <div className="book-container">
+
+        <div className="book-image-block">
+          <img
+            className="book-main-img"
+            src={`http://localhost:3000/books/${book.id}/image`}
+            alt={book.title}
+          />
+        </div>
+
+        <div className="book-info-block">
+          <h1>{book.title}</h1>
+          <p className="book-author">{book.author}</p>
+
+          <p className="book-genre"><b>Жанр:</b> {book.genre}</p>
+          <p className="book-condition"><b>Состояние:</b> {book.condition === "USED" ? "Б/У" : "новая"}</p>
+
+          <p className="book-price">
+            <b>Цена:</b> {book.price}
+            <img src={byn} alt="BYN" style={{ width: "12px", height: "12px", marginLeft: "4px" }} />
+          </p>
+
+
+          <p className="book-description">{book.description}</p>
+
+          <div className="book-actions">
+            {!isOwner && (
+              <>
+                <button className="btn buy-btn" onClick={() => navigate(`/book/${id}/buy`)}>
+                  Купить
+                </button>
+
+                {
+                  <button className="btn exchange-btn" onClick={openExchangeModal}>
+                    Обменять
+                  </button>
+                }
+              </>
+            )}
+
+            {isOwner && (
+              <p className="owner-note">Это ваша книга</p>
+            )}
+
+            <Link to="/" className="btn back-btn">Назад</Link>
+          </div>
+
+        </div>
+      </div>
+      {showExchangeModal && (
+        <div className="modal-overlay">
+          <div className="modal-window">
+
+            <h2>Выберите книгу для обмена</h2>
+
+            <div className="modal-books-list">
+              {Array.isArray(myBooks) && myBooks.length > 0 ? (
+                myBooks.map(b => (
+                  <div
+                    key={b.id}
+                    className={`modal-book-item ${selectedBook === b.id ? "selected" : ""}`}
+                    onClick={() => setSelectedBook(b.id)}
+                  >
+                    <img src={`http://localhost:3000/books/${b.id}/image`} alt={b.title} />
+                    <p>{b.title}</p>
+                  </div>
+                ))
+              ) : (
+                <p>У вас нет книг для обмена</p>
+              )}
+            </div>
+
+            <div className="modal-actions">
+              <button
+                className="btn"
+                disabled={!selectedBook}
+                onClick={sendExchangeRequest}
+              >
+                Подтвердить обмен
+              </button>
+            <br />
+              <button className="btn back-btn" onClick={() => setShowExchangeModal(false)}>
+                Отмена
+              </button>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}

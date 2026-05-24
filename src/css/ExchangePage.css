@@ -1,0 +1,58 @@
+.exchange-page {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.exchange-page h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.exchange-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.exchange-card p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.exchange-card a {
+  color: #0275d8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.exchange-card a:hover {
+  text-decoration: underline;
+}
+
+.exchange-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.exchange-buttons .btn {
+  width: 180px;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 15px;
+  border-radius: 6px;
+}
+
+.accept-btn {
+  background: #5cb85c;
+  color: white;
+}
+
+.reject-btn {
+  background: #d9534f;
+  color: white;
+}

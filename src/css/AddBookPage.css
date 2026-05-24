@@ -1,0 +1,30 @@
+.add-book-page {
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+.add-book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-book-form input,
+.add-book-form select,
+.add-book-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-book-form textarea {
+  height: 120px;
+}
+
+.add-book-form .btn {
+  background: #4a6cf7;
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 10px;
+}

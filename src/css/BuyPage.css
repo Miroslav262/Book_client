@@ -1,0 +1,73 @@
+.buy-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.buy-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 600px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.buy-book-info {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+
+.buy-img {
+  width: 180px;
+  border-radius: 8px;
+}
+
+.buy-details h2 {
+  margin: 0;
+}
+
+.price {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.buy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.buy-btn {
+  background: #5cb85c;
+}
+
+.back-btn {
+  background: #0275d8;
+}
+
+.success-msg {
+  color: #5cb85c;
+  font-weight: bold;
+}
+
+.error-msg {
+  color: #d9534f;
+  font-weight: bold;
+}
+
+.buy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.buy-btn,
+.back-btn {
+  width: 100%;
+  max-width: 250px;
+  text-align: center;
+}
+
