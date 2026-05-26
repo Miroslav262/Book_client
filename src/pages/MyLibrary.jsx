@@ -12,6 +12,8 @@ export default function MyLibrary() {
   const [showForm, setShowForm] = useState(false);
   const [editingBook, setEditingBook] = useState(null);
   const [error, setError] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+
 
   const [showAuthModal, setShowAuthModal] = useState(false);
 
@@ -164,15 +166,14 @@ export default function MyLibrary() {
 
 
   const deleteBook = async (id) => {
-    if (!confirm("Удалить книгу?")) return;
+      await fetch(`http://localhost:3000/books/${id}`, {
+        method: "DELETE",
+        headers: { "X-User-Id": userId }
+      });
 
-    await fetch(`http://localhost:3000/books/${id}`, {
-      method: "DELETE",
-      headers: { "X-User-Id": userId }
-    });
+      setBooks(prev => prev.filter(b => b.id !== id));
+    };
 
-    setBooks(prev => prev.filter(b => b.id !== id));
-  };
 
   const publish = async (id) => {
     await fetch(`http://localhost:3000/books/${id}/publish`, {
@@ -275,9 +276,10 @@ return (
               Редактировать
             </button>
 
-            <button className="btn small red" onClick={() => deleteBook(b.id)}>
+            <button className="btn small red" onClick={() => setConfirmDeleteId(b.id)}>
               Удалить
             </button>
+
           </div>
 
           {!b.inCatalog && (
@@ -311,6 +313,36 @@ return (
         </div>
       </div>
     )}
+
+    {confirmDeleteId && (
+      <div className="modal-overlay">
+        <div className="modal-window">
+          <h2>Удалить книгу?</h2>
+          <p>Это действие нельзя отменить.</p>
+
+          <div className="modal-actions">
+            <button
+              className="btn red"
+              onClick={async () => {
+                await deleteBook(confirmDeleteId);
+                setConfirmDeleteId(null);
+              }}
+            >
+              Удалить
+            </button>
+
+            <button
+              className="btn back-btn"
+              onClick={() => setConfirmDeleteId(null)}
+            >
+              Отмена
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+
   </div>
 );
 
