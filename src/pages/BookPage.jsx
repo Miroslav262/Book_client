@@ -20,6 +20,10 @@ export default function BookPage() {
   const [myBooks, setMyBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState(null);
 
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+
+
   const userId = localStorage.getItem("userId");
 
   useEffect(() => {
@@ -88,10 +92,10 @@ export default function BookPage() {
     });
 
     if (res.ok) {
-      alert("Запрос на обмен отправлен!");
       setShowExchangeModal(false);
+      setShowSuccessModal(true);
     } else {
-      alert("Ошибка при отправке запроса");
+      setShowErrorModal(true);
     }
   };
 
@@ -234,6 +238,38 @@ export default function BookPage() {
           ) : (
             <p>Пока нет рецензий</p>
           )}
+
+          {showSuccessModal && (
+            <div className="modal-overlay">
+              <div className="modal-window">
+                <h2>Запрос отправлен!</h2>
+                <p>Ваш запрос на обмен успешно отправлен владельцу книги.</p>
+
+                <div className="modal-actions">
+                  <button className="btn" onClick={() => setShowSuccessModal(false)}>
+                    Ок
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showErrorModal && (
+            <div className="modal-overlay">
+              <div className="modal-window">
+                <h2>Ошибка</h2>
+                <p>Не удалось отправить запрос на обмен. Попробуйте позже.</p>
+
+                <div className="modal-actions">
+                  <button className="btn" onClick={() => setShowErrorModal(false)}>
+                    Закрыть
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+
         </div>
 
 
