@@ -160,3 +160,7 @@
   background: white;
   cursor: pointer;
 }
+
+.modal-actions{
+  gap: 10px;
+}
