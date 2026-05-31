@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import "../css/BookPage.css";
 import byn from "../resources/images/byn.png";
+import BookExtras from "../components/BookExtras";
+
 
 export default function BookPage() {
   const navigate = useNavigate();
@@ -182,99 +184,23 @@ export default function BookPage() {
           </div>
         </div>
       </div>
-    <div className="book-extra-wrapper">
-      <div className="book-extra">
+      
+      <BookExtras
+        quotes={quotes}
+        reviews={reviews}
+        newQuote={newQuote}
+        newReview={newReview}
+        setNewQuote={setNewQuote}
+        setNewReview={setNewReview}
+        submitQuote={submitQuote}
+        submitReview={submitReview}
+        userId={userId}
+        showSuccessModal={showSuccessModal}
+        showErrorModal={showErrorModal}
+        setShowSuccessModal={setShowSuccessModal}
+        setShowErrorModal={setShowErrorModal}
+      />
 
-        <div className="book-column">
-          <h2>Цитаты</h2>
-
-          {userId && (
-            <div className="quote-form">
-              <textarea
-                placeholder="Добавить цитату"
-                value={newQuote}
-                onChange={(e) => setNewQuote(e.target.value)}
-              />
-              <button className="btn" onClick={submitQuote}>Добавить цитату</button>
-            </div>
-          )}
-
-          {quotes.length > 0 ? (
-            <ul className="quotes-list">
-              {quotes.map(q => (
-                <li className="li_field" key={q.id}>
-                  "{q.text}"
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>Пока нет цитат</p>
-          )}
-        </div>
-
-
-        <div className="book-column">
-          <h2>Рецензии</h2>
-
-          {userId && (
-            <div className="review-form">
-              <textarea
-                placeholder="Написать рецензию"
-                value={newReview}
-                onChange={(e) => setNewReview(e.target.value)}
-              />
-              <button className="btn" onClick={submitReview}>Добавить рецензию</button>
-            </div>
-          )}
-
-          {reviews.length > 0 ? (
-            <ul className="reviews-list">
-              {reviews.map(r => (
-                <li className="li_field" key={r.id}>
-                  {r.text}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>Пока нет рецензий</p>
-          )}
-
-          {showSuccessModal && (
-            <div className="modal-overlay">
-              <div className="modal-window">
-                <h2>Запрос отправлен!</h2>
-                <p>Ваш запрос на обмен успешно отправлен владельцу книги.</p>
-
-                <div className="modal-actions">
-                  <button className="btn" onClick={() => setShowSuccessModal(false)}>
-                    Ок
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {showErrorModal && (
-            <div className="modal-overlay">
-              <div className="modal-window">
-                <h2>Ошибка</h2>
-                <p>Не удалось отправить запрос на обмен. Попробуйте позже.</p>
-
-                <div className="modal-actions">
-                  <button className="btn" onClick={() => setShowErrorModal(false)}>
-                    Закрыть
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-
-        </div>
-
-
-      </div>
-    </div>
 
 
       {showExchangeModal && (
