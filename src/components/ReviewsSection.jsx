@@ -175,60 +175,63 @@ export default function ReviewsSection({
             const user = users[r.userId];
             const username = user?.username || `Пользователь #${r.userId}`;
 
+            const isLiked = r.likedBy?.includes(Number(userId));
+            const isDisliked = r.dislikedBy?.includes(Number(userId));
+
             return (
-              <li className="review-item" key={r.id}>
+                <li className="review-item" key={r.id}>
                 <div className="review-left">
-                  <img
+                    <img
                     className="review-avatar"
                     src={`http://localhost:3000/avatars/${r.userId}`}
                     alt="avatar"
                     onError={(e) => { e.target.src = default_avatar; }}
                     onClick={() => navigate(`/profile/${r.userId}`)}
-                  />
+                    />
 
-                  <span
+                    <span
                     className="review-username"
                     onClick={() => navigate(`/profile/${r.userId}`)}
-                  >
+                    >
                     {username}
-                  </span>
+                    </span>
                 </div>
 
                 <div className="review-content">
-                  {renderStars(r.rating, false)}
+                    {renderStars(r.rating, false)}
 
-                  <p className="review-text">{r.text}</p>
+                    <p className="review-text">{r.text}</p>
 
-                  <div className="review-meta">
+                    <div className="review-meta">
                     <span className="review-date">
-                      {r.createdAt
+                        {r.createdAt
                         ? new Date(r.createdAt).toLocaleDateString("ru-RU")
                         : "Дата неизвестна"}
                     </span>
 
                     <div className="review-likes">
-                      <button
-                        className={`like-btn ${!userId ? "disabled-like" : ""}`}
+                        <button
+                        className={`like-btn ${isLiked ? "active" : ""} ${!userId ? "disabled-like" : ""}`}
                         disabled={!userId}
                         onClick={() => userId && likeReview(r.id)}
-                      >
+                        >
                         👍 {r.likes}
-                      </button>
+                        </button>
 
-                      <button
-                        className={`dislike-btn ${!userId ? "disabled-like" : ""}`}
+                        <button
+                        className={`dislike-btn ${isDisliked ? "active" : ""} ${!userId ? "disabled-like" : ""}`}
                         disabled={!userId}
                         onClick={() => userId && dislikeReview(r.id)}
-                      >
+                        >
                         👎 {r.dislikes}
-                      </button>
+                        </button>
                     </div>
-                  </div>
+                    </div>
                 </div>
-
-              </li>
+                </li>
             );
-          })}
+            })}
+
         </ul>
       ) : (
         <p>Пока нет рецензий</p>

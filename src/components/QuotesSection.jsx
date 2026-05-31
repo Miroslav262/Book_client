@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import default_avatar from "../resources/images/default_avatar.png";
 
 export default function QuotesSection({
   quotes,
@@ -19,7 +20,7 @@ export default function QuotesSection({
 
   useEffect(() => {
     async function loadUsers() {
-      const uniqueIds = [...new Set(quotes.map(q => q.userId))];
+      const uniqueIds = [...new Set(localQuotes.map(q => q.userId))];
 
       const userMap = {};
       for (const uid of uniqueIds) {
@@ -35,10 +36,12 @@ export default function QuotesSection({
       setUsers(userMap);
     }
 
-    if (quotes.length > 0) loadUsers();
-  }, [quotes]);
+    if (localQuotes.length > 0) loadUsers();
+  }, [localQuotes]);
 
   const like = async (quoteId, bookId) => {
+    if (!userId) return; // защита
+
     const res = await fetch(
       `http://localhost:3000/books/${bookId}/quotes/${quoteId}/like`,
       {
@@ -56,6 +59,8 @@ export default function QuotesSection({
   };
 
   const dislike = async (quoteId, bookId) => {
+    if (!userId) return; // защита
+
     const res = await fetch(
       `http://localhost:3000/books/${bookId}/quotes/${quoteId}/dislike`,
       {
@@ -127,15 +132,17 @@ export default function QuotesSection({
 
                     <div className="quote-likes">
                       <button
-                        className={`like-btn ${isLiked ? "active" : ""}`}
-                        onClick={() => like(q.id, q.bookId)}
+                        className={`like-btn ${isLiked ? "active" : ""} ${!userId ? "disabled-like" : ""}`}
+                        disabled={!userId}
+                        onClick={() => userId && like(q.id, q.bookId)}
                       >
                         👍 {q.likes}
                       </button>
 
                       <button
-                        className={`dislike-btn ${isDisliked ? "active" : ""}`}
-                        onClick={() => dislike(q.id, q.bookId)}
+                        className={`dislike-btn ${isDisliked ? "active" : ""} ${!userId ? "disabled-like" : ""}`}
+                        disabled={!userId}
+                        onClick={() => userId && dislike(q.id, q.bookId)}
                       >
                         👎 {q.dislikes}
                       </button>
