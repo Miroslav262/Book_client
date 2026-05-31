@@ -24,6 +24,8 @@ export default function BookPage() {
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+
 
 
   const userId = localStorage.getItem("userId");
@@ -149,19 +151,53 @@ export default function BookPage() {
           <div className="book-actions">
             {!isOwner && (
               <>
-                <button className="btn buy-btn" onClick={() => navigate(`/book/${id}/buy`)}>
-                  Купить
-                </button>
+                <button
+                    className="btn buy-btn"
+                    onClick={() => {
+                      if (!userId) return setShowAuthModal(true);
+                      navigate(`/book/${id}/buy`);
+                    }}
+                  >
+                    Купить
+                  </button>
 
-                <button className="btn exchange-btn" onClick={openExchangeModal}>
-                  Обменять
-                </button>
+                  <button
+                    className="btn exchange-btn"
+                    onClick={() => {
+                      if (!userId) return setShowAuthModal(true);
+                      openExchangeModal();
+                    }}
+                  >
+                    Обменять
+              </button>
+
               </>
             )}
 
             {isOwner && (
               <p className="owner-note">Это ваша книга</p>
             )}
+            {showAuthModal && (
+              <div className="modal-overlay">
+                <div className="modal-window">
+
+                  <h2>Требуется авторизация</h2>
+                  <p>Чтобы выполнить это действие, войдите в аккаунт или зарегистрируйтесь.</p>
+
+                  <div className="modal-actions">
+                    <button className="btn" onClick={() => navigate("/login")}>
+                      Войти
+                    </button>
+
+                    <button className="btn back-btn" onClick={() => setShowAuthModal(false)}>
+                      Закрыть
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            )}
+
 
             <Link to="/" className="btn back-btn">Назад</Link>
           </div>
