@@ -28,7 +28,6 @@ export default function BookExtras({
           reviews={reviews}
           newReview={newReview}
           setNewReview={setNewReview}
-          submitReview={submitReview}
           userId={userId}
         />
 

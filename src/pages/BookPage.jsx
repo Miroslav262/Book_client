@@ -119,23 +119,6 @@ export default function BookPage() {
       .then(setQuotes);
   };
 
-  const submitReview = async () => {
-    if (!newReview.trim()) return;
-
-    await fetch(`http://localhost:3000/books/${id}/reviews`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-User-Id": userId
-      },
-      body: JSON.stringify({ text: newReview })
-    });
-
-    setNewReview("");
-    fetch(`http://localhost:3000/books/${id}/reviews`)
-      .then(res => res.json())
-      .then(setReviews);
-  };
 
   return (
     <div className="book-page">
@@ -184,7 +167,7 @@ export default function BookPage() {
           </div>
         </div>
       </div>
-      
+
       <BookExtras
         quotes={quotes}
         reviews={reviews}
@@ -193,7 +176,6 @@ export default function BookPage() {
         setNewQuote={setNewQuote}
         setNewReview={setNewReview}
         submitQuote={submitQuote}
-        submitReview={submitReview}
         userId={userId}
         showSuccessModal={showSuccessModal}
         showErrorModal={showErrorModal}

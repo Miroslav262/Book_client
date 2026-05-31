@@ -314,6 +314,115 @@
 .dislike-btn:hover {
   background: #ffe6e6;
 }
+.review-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.review-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 55px;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.review-username {
+  font-size: 12px;
+  color: #4a7aff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.review-username:hover {
+  text-decoration: underline;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-text {
+  font-style: italic;
+  margin: 4px 0;
+}
+
+.review-meta {
+  font-size: 12px;
+  color: #777;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.review-likes {
+  display: flex;
+  gap: 10px;
+}
+
+.like-btn,
+.dislike-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #444;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+.like-btn:hover {
+  background: #e6f3ff;
+}
+
+.dislike-btn:hover {
+  background: #ffe6e6;
+}
+
+.like-btn:disabled:hover,
+.dislike-btn:disabled:hover {
+  background: none !important;
+  cursor: not-allowed;
+}
+
+.like-btn:disabled,
+.dislike-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.star.active {
+  color: gold;
+}
+
+.star.clickable {
+  cursor: pointer;
+}
+
+.star.clickable:hover {
+  color: orange;
+}
 
 
 @media (max-width: 900px) {
