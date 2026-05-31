@@ -108,12 +108,12 @@ export default function QuotesSection({
                     className="quote-avatar"
                     src={`http://localhost:3000/avatars/${q.userId}`}
                     alt="avatar"
-                    onClick={() => navigate(`/user/${q.userId}`)}
+                    onClick={() => navigate(`/profile/${q.userId}`)}
                   />
 
                   <span
                     className="quote-username"
-                    onClick={() => navigate(`/user/${q.userId}`)}
+                    onClick={() => navigate(`/profile/${q.userId}`)} 
                   >
                     {username}
                   </span>

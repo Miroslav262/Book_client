@@ -6,8 +6,11 @@ import default_avatar from "../resources/images/default_avatar.png";
 export default function Profile() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const currentUserId = localStorage.getItem("userId");
 
   if (!id) {
     return (
@@ -40,13 +43,11 @@ export default function Profile() {
     );
   }
 
-const logout = () => {
-  localStorage.removeItem("userId");
-  navigate("/");
-  window.location.reload();
-};
-
-
+  const logout = () => {
+    localStorage.removeItem("userId");
+    navigate("/");
+    window.location.reload();
+  };
 
   return (
     <div className="profile-page">
@@ -54,8 +55,9 @@ const logout = () => {
 
         <div className="profile-avatar">
           <img
-            src={user.avatar ? `http://localhost:3000/avatars/${user.id}` : default_avatar}
+            src={`http://localhost:3000/avatars/${user.id}`}
             alt="avatar"
+            onError={(e) => { e.target.src = default_avatar; }}
           />
         </div>
 
@@ -66,20 +68,22 @@ const logout = () => {
         <p className="profile-bio">
           {user.bio ? user.bio : "Описание профиля пока не заполнено"}
         </p>
-        
 
-        <Link to={`/settings/${id}`} className="btn">
-          Настройки профиля
-        </Link>
+        {currentUserId === id && (
+          <>
+            <Link to={`/settings/${id}`} className="btn">
+              Настройки профиля
+            </Link>
 
-        <br />
-        <button className="logout-btn" onClick={logout}>
-          Выйти
-        </button>
+            <br />
 
+            <button className="logout-btn" onClick={logout}>
+              Выйти
+            </button>
+          </>
+        )}
 
       </div>
-
     </div>
   );
 }

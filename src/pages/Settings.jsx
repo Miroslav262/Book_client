@@ -43,9 +43,13 @@ export default function Settings() {
   const save = async () => {
     await fetch(`http://localhost:3000/users/${id}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-User-Id": localStorage.getItem("userId")
+      },
       body: JSON.stringify({ username, email, bio })
     });
+
 
     if (avatarFile) {
       const form = new FormData();
@@ -53,8 +57,12 @@ export default function Settings() {
 
       await fetch(`http://localhost:3000/avatars/${id}`, {
         method: "POST",
+        headers: {
+          "X-User-Id": localStorage.getItem("userId")
+        },
         body: form
       });
+
     }
 
     navigate(`/profile/${id}`);
@@ -69,16 +77,12 @@ export default function Settings() {
 
         <div className="settings-avatar">
           <img
-            src={
-              preview
-                ? preview
-                : user.avatar
-                  ? `http://localhost:3000/avatars/${id}`
-                  : default_avatar
-            }
+            src={preview || `http://localhost:3000/avatars/${id}`}
             alt="avatar"
+            onError={(e) => { e.target.src = default_avatar; }}
           />
         </div>
+
 
         <label className="file-label" htmlFor="avatarInput">
           Выберите файл
